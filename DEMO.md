@@ -1,0 +1,3 @@
+# Recording guide (2–3 minutes)
+
+Start with a clean database and open the dashboard. Explain that a report is one occurrence while an issue is an underlying bug. Import week 1 and show the actual added, duplicate and invalid counts. Point out the new statuses. Import week 2 and show how IDs remain stable, statuses change and cumulative totals grow. Open one issue, show first/last timestamps, releases, example trace and associated reports. Optionally import weeks 3 and 4 to demonstrate back and quiet statuses. Explain the current-user ranking and the evaluation results in evaluation.json. End by showing reset. Record your own screen and voice; do not claim unmeasured accuracy on other apps.

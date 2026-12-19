@@ -1,0 +1,8 @@
+/tmp/crashdata/crash-report-categoriser/data/reports-week1.txt {'added': 5525, 'duplicates': 54, 'invalid': 19}
+Issues: 37 {'new': 37}
+/tmp/crashdata/crash-report-categoriser/data/reports-week2.txt {'added': 6275, 'duplicates': 71, 'invalid': 19}
+Issues: 40 {'ongoing': 36, 'new': 3, 'quiet': 1}
+/tmp/crashdata/crash-report-categoriser/data/reports-week3.txt {'added': 6272, 'duplicates': 52, 'invalid': 19}
+Issues: 40 {'ongoing': 37, 'back': 1, 'quiet': 2}
+/tmp/crashdata/crash-report-categoriser/data/reports-week4.txt {'added': 6338, 'duplicates': 76, 'invalid': 19}
+Issues: 40 {'ongoing': 36, 'quiet': 4}

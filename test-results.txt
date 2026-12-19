@@ -1,0 +1,13 @@
+test_distinct (test_engine.Tests.test_distinct) ... ok
+test_duplicate (test_engine.Tests.test_duplicate) ... ok
+test_lifecycle (test_engine.Tests.test_lifecycle) ... ok
+test_persistence (test_engine.Tests.test_persistence) ... ok
+test_reset (test_engine.Tests.test_reset) ... ok
+test_unknown_user (test_engine.Tests.test_unknown_user) ... ok
+test_validation (test_engine.Tests.test_validation) ... ok
+test_wrapped (test_engine.Tests.test_wrapped) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.030s
+
+OK

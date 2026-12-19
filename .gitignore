@@ -1,4 +1,8 @@
 __pycache__/
+.DS_Store
+*.pyc
+.env
+.pytest_cache/
 *.sqlite
 *.sqlite-*
 .venv/

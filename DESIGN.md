@@ -8,7 +8,9 @@ Raw matching is too sensitive to changing values; exception-only matching merges
 
 ## 2. Importance
 
-Score = distinct affected users in the latest import + twice the distinct users who experienced a crash. A crash user therefore counts three times, and a caught-error-only user once. Ties use latest report count, then stable ID. Lifetime counts are displayed but not used for ranking. This avoids historical volume and repeated reports from one user dominating current impact. The severity multiplier is a policy choice, not empirically calibrated. Unknown users count only as reports.
+The impact score is the number of distinct affected users plus twice the number of distinct users who experienced a crash, both in the latest effective reporting period. A crash user therefore counts three times, and a caught-error-only user once. Ties use the report count for that period, then stable ID. Lifetime counts are displayed but not used for ranking. This avoids historical volume and repeated reports from one user dominating current impact. The severity multiplier is a policy choice, not empirically calibrated. Unknown users count only as reports.
+
+Duplicate-only reimports appear in import history without advancing the reporting period or changing issue lifecycle states and impact scores.
 
 ## 3. Identity
 

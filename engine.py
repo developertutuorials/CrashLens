@@ -88,10 +88,12 @@ def ingest(db,lines,name):
     return counts
 
 def issues(db):
-    batch=db.execute('SELECT MAX(id) FROM imports').fetchone()[0] or 0
-    sql='''SELECT i.id,i.title,COUNT(*) reports,COUNT(DISTINCT user) users,MIN(time) first_seen,MAX(time) last_seen,GROUP_CONCAT(DISTINCT release) releases,MIN(batch) first_batch,MAX(batch) last_batch,MAX(CASE WHEN batch=?-1 THEN 1 ELSE 0 END) previous,COUNT(CASE WHEN batch=? THEN 1 END) current_reports,COUNT(DISTINCT CASE WHEN batch=? THEN user END) current_users,COUNT(DISTINCT CASE WHEN batch=? AND crashed='yes' THEN user END) crash_users FROM reports r JOIN issues i ON i.id=r.issue GROUP BY i.id'''
+    # Duplicate-only attempts stay in import history and are skipped for lifecycle calculations.
+    periods=db.execute('SELECT id FROM imports WHERE added > 0 OR duplicates = 0 ORDER BY id DESC LIMIT 2').fetchall()
+    batch,previous=([row['id'] for row in periods]+[0,0])[:2]
+    sql='''SELECT i.id,i.title,COUNT(*) reports,COUNT(DISTINCT user) users,MIN(time) first_seen,MAX(time) last_seen,GROUP_CONCAT(DISTINCT release) releases,MIN(batch) first_batch,MAX(batch) last_batch,MAX(CASE WHEN batch=? THEN 1 ELSE 0 END) previous,COUNT(CASE WHEN batch=? THEN 1 END) current_reports,COUNT(DISTINCT CASE WHEN batch=? THEN user END) current_users,COUNT(DISTINCT CASE WHEN batch=? AND crashed='yes' THEN user END) crash_users FROM reports r JOIN issues i ON i.id=r.issue GROUP BY i.id'''
     out=[]
-    for row in db.execute(sql,(batch,)*4):
+    for row in db.execute(sql,(previous,batch,batch,batch)):
         d=dict(row); d['status']='quiet' if d['last_batch']!=batch else 'new' if d['first_batch']==batch else 'ongoing' if d['previous'] else 'back'; d['score']=d['current_users']+2*d['crash_users']; out.append(d)
     return sorted(out,key=lambda d:(-d['score'],-d['current_reports'],d['id']))
 def reset(db):

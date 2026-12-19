@@ -2,6 +2,10 @@
 
 A local crash-report categoriser with a browser interface and SQLite persistence. No API keys or external services are required.
 
+## Demo
+
+[Watch the CrashLens demo on Google Drive](https://drive.google.com/file/d/1UdT1lXp4NLdpcqcYDpQG8ECdC2WWu-9B/view?usp=sharing).
+
 ## Run
 
 Install Python 3.10 or newer. From this directory:
